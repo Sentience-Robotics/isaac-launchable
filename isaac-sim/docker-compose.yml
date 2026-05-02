@@ -54,4 +54,4 @@ services:
     network_mode: "host"
     restart: unless-stopped
     environment:
-      - ENV=brev
+      - ENV=localhost

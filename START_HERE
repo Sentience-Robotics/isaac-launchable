@@ -1,0 +1,5 @@
+Run the docker
+```
+cd isaac-lab
+docker compose up -d
+```

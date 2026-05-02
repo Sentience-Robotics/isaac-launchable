@@ -1,0 +1,3 @@
+Instantiated with filepath=None->None, scale=[1.0, 1.0, 1.0], mesh=<bpy_struct, Mesh("Texture.110") at 0x34ad77820>, meshname=Texture.110, material=None, mesh_orientation=None
+->trying export of <bpy_struct, Mesh("Texture.110") at 0x34ad77820> to /Users/antoine/phobos-models/InMoov/meshes/stl/Texture.110.stl
+->wrote stl to /Users/antoine/phobos-models/InMoov/meshes/stl/Texture.110.stl from bpy_types.Mesh

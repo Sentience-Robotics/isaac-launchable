@@ -24,10 +24,10 @@ services:
   vscode:
     container_name: vscode
     network_mode: "host"
-    runtime: nvidia
     volumes:
       - "ov-cache:/home/isaac-sim/.cache/ov:rw"
       - "ov-local-share:/home/isaac-sim/.local/share/ov/:rw"
+      - "./shared:/shared:rw"
     environment:
       - CUDA_VISIBLE_DEVICES=0
       - NVIDIA_VISIBLE_DEVICES=all
@@ -35,10 +35,17 @@ services:
       - PUID=0
       - PGID=0
       - TZ=Etc/UTC
-      - PASSWORD=${VSCODE_PASSWORD:-}
-      - SUDO_PASSWORD=${VSCODE_PASSWORD:-}
+      - PASSWORD=$VSCODE_PASSWORD #optional
+      - SUDO_PASSWORD=$VSCODE_PASSWORD #optional
       - DEFAULT_WORKSPACE=/config/workspace
       - KUBECONFIG=/kube/config
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     restart: unless-stopped
 
   nginx:
@@ -54,5 +61,6 @@ services:
       context: ./web-viewer-sample
       network: host
     network_mode: "host"
+    cpus: 1
     environment:
-      - ENV=brev
+      - ENV=instance
